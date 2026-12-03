@@ -65,9 +65,14 @@ test.describe('Ticket Promotion States', () => {
     await expect(hero.locator('h1')).toContainText(
       'VORSCHAU: Sommernachtstraum',
     );
+    // Pre-booking phase: inform instead of pushing reservations
     await expect(hero.locator('.hero-subtitle')).toHaveText(
-      'Sichere dir jetzt deine Tickets',
+      'Bald geht’s los – hier findest du alle Infos',
     );
+    await expect(
+      hero.getByRole('link', { name: 'Infos zum Stück' }),
+    ).toBeVisible();
+    await expect(hero).not.toContainText('Tickets reservieren');
 
     const highlightTile = page.locator('.tile-next-play');
     await expect(highlightTile).toBeVisible();
@@ -77,6 +82,8 @@ test.describe('Ticket Promotion States', () => {
     await expect(highlightTile.locator('.play-status')).toContainText(
       'Saison-Vorschau',
     );
+    await expect(highlightTile).toContainText('Infos zum Stück');
+    await expect(highlightTile).not.toContainText('Tickets reservieren');
 
     // Navigate to tickets page
     await page.goto('/tickets', { waitUntil: 'networkidle' });
@@ -103,6 +110,9 @@ test.describe('Ticket Promotion States', () => {
     await expect(hero.locator('.hero-subtitle')).toHaveText(
       'Sichere dir jetzt deine Tickets',
     );
+    await expect(
+      hero.getByRole('link', { name: 'Tickets reservieren' }),
+    ).toBeVisible();
 
     const highlightTile = page.locator('.tile-next-play');
     await expect(highlightTile).toBeVisible();
