@@ -121,6 +121,7 @@ const emotionAspectRatio = `${emotionWidth} / ${emotionHeight}`;
 <Layout title="Startseite">
   <HomeHero
     isTicketsActive={ticketPromo?.anzeige_modus !== 'inaktiv'}
+    isPreBooking={ticketPromo?.anzeige_modus === 'vorab_reservierung'}
     playTitle={highlightPlay && !highlightPlay.isHistorical
       ? highlightPlay.titel
       : null}

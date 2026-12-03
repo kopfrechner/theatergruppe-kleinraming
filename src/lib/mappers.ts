@@ -133,7 +133,7 @@ export function mapHighlightPlay(
         ? displayText.substring(0, 180).trim() + '...'
         : displayText,
     link: '/tickets',
-    buttonText: 'Tickets reservieren',
+    buttonText: isPreBooking ? 'Infos zum Stück' : 'Tickets reservieren',
     status: isPreBooking ? 'Saison-Vorschau' : 'Nächste Premiere',
     umamiEvent: isPreBooking
       ? 'Tickets Vorab Reservieren Klick'

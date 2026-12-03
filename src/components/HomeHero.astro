@@ -4,6 +4,7 @@ import heroBgSrc from '../assets/hero-stage.webp';
 
 interface Props {
   isTicketsActive: boolean;
+  isPreBooking?: boolean;
   playTitle?: string | null;
   lastPlay?: {
     id: string | number;
@@ -11,7 +12,17 @@ interface Props {
   } | null;
 }
 
-const { isTicketsActive, playTitle, lastPlay } = Astro.props;
+const { isTicketsActive, isPreBooking = false, playTitle, lastPlay } =
+  Astro.props;
+
+// In der Vorab-Phase sollen Besucher:innen sich informieren und nicht zum
+// Anrufen/Reservieren animiert werden.
+const promotionSubtitle = isPreBooking
+  ? 'Bald geht’s los – hier findest du alle Infos'
+  : 'Sichere dir jetzt deine Tickets';
+const primaryButtonText = isPreBooking
+  ? 'Infos zum Stück'
+  : 'Tickets reservieren';
 
 const showPromotion = isTicketsActive && !!playTitle;
 
@@ -38,7 +49,7 @@ const optimizedBg = await getImage({
             <br />
             <span class="text-green">{playTitle}</span>
           </h1>
-          <p class="hero-subtitle">Sichere dir jetzt deine Tickets</p>
+          <p class="hero-subtitle">{promotionSubtitle}</p>
         </>
       ) : (
         <>
@@ -63,7 +74,7 @@ const optimizedBg = await getImage({
               data-umami-event="Tickets Reservieren Klick"
               data-umami-event-source="Startseite Hero"
             >
-              Tickets reservieren
+              {primaryButtonText}
             </a>
             <a
               href="/stuecke"

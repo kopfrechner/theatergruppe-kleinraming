@@ -71,6 +71,7 @@ describe('mappers', () => {
       expect(result?.titel).toBe('Vorab Titel');
       expect(result?.text).toBe('Vorabtext');
       expect(result?.status).toBe('Saison-Vorschau');
+      expect(result?.buttonText).toBe('Infos zum Stück');
       expect(result?.image).toBe(`${directusUrl}/assets/vorab-bild-id`);
     });
 
@@ -87,6 +88,7 @@ describe('mappers', () => {
       const result = mapHighlightPlay(ticketPromo, null, directusUrl);
 
       expect(result?.status).toBe('Nächste Premiere');
+      expect(result?.buttonText).toBe('Tickets reservieren');
       expect(result?.titel).toBe('Sommernachtstraum');
       expect(result?.termine.length).toBe(2);
       // Depending on timezone of the test runner, the string might vary,
