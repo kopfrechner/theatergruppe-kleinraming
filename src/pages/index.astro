@@ -29,7 +29,9 @@ const [startseite, ticketPromo, latestPlays] = (await Promise.all([
         fields: [
           'anzeige_modus',
           'titel',
+          'untertitel',
           'vorab_titel',
+          'vorab_untertitel',
           'kurzbeschreibung',
           'vorab_text',
           'vorab_bild',
@@ -122,6 +124,9 @@ const emotionAspectRatio = `${emotionWidth} / ${emotionHeight}`;
   <HomeHero
     isTicketsActive={ticketPromo?.anzeige_modus !== 'inaktiv'}
     isPreBooking={ticketPromo?.anzeige_modus === 'vorab_reservierung'}
+    playSubtitle={ticketPromo?.anzeige_modus === 'vorab_reservierung'
+      ? ticketPromo?.vorab_untertitel
+      : ticketPromo?.untertitel}
     playTitle={highlightPlay && !highlightPlay.isHistorical
       ? highlightPlay.titel
       : null}

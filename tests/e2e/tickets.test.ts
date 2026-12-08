@@ -65,9 +65,9 @@ test.describe('Ticket Promotion States', () => {
     await expect(hero.locator('h1')).toContainText(
       'VORSCHAU: Sommernachtstraum',
     );
-    // Pre-booking phase: inform instead of pushing reservations
+    // Pre-booking phase: subtitle comes from vorab_untertitel
     await expect(hero.locator('.hero-subtitle')).toHaveText(
-      'Bald geht’s los – hier findest du alle Infos',
+      'Premiere im Frühling 2027',
     );
     await expect(
       hero.getByRole('link', { name: 'Infos zum Stück' }),
@@ -107,8 +107,9 @@ test.describe('Ticket Promotion States', () => {
     await expect(hero.locator('h1')).toContainText('Unser neues Stück');
     await expect(hero.locator('h1')).toContainText('Hamlet');
     await expect(hero.locator('h1')).not.toContainText('Willkommen');
+    // Full promotion: subtitle comes from untertitel
     await expect(hero.locator('.hero-subtitle')).toHaveText(
-      'Sichere dir jetzt deine Tickets',
+      'Jetzt Karten für Hamlet sichern',
     );
     await expect(
       hero.getByRole('link', { name: 'Tickets reservieren' }),
@@ -129,6 +130,36 @@ test.describe('Ticket Promotion States', () => {
     await expect(
       page.locator('a[href="https://ticketlotse.test"]'),
     ).toBeVisible();
+  });
+
+  test('should fall back to default hero subtitle when vorab_untertitel is empty', async ({
+    page,
+    request,
+  }) => {
+    await request.get(
+      `${MOCK_API}/__set_mode?mode=vorab_reservierung_ohne_untertitel`,
+    );
+
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    await expect(page.locator('.hero .hero-subtitle')).toHaveText(
+      'Bald geht’s los – hier findest du alle Infos',
+    );
+  });
+
+  test('should fall back to default hero subtitle when untertitel is empty', async ({
+    page,
+    request,
+  }) => {
+    await request.get(
+      `${MOCK_API}/__set_mode?mode=ticket_promotion_inactive_link`,
+    );
+
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    await expect(page.locator('.hero .hero-subtitle')).toHaveText(
+      'Sichere dir jetzt deine Tickets',
+    );
   });
 
   test('should show disabled reservation button when tickets_online_reservieren_status is deaktiviert', async ({
