@@ -17,13 +17,21 @@ const server = http.createServer((req, res) => {
   }
 
   if (parsedUrl.pathname?.includes('/items/ticket_promotion')) {
-    if (currentMode === 'vorab_reservierung') {
+    if (
+      currentMode === 'vorab_reservierung' ||
+      currentMode === 'vorab_reservierung_ohne_untertitel'
+    ) {
       res.end(
         JSON.stringify({
           data: {
             anzeige_modus: 'vorab_reservierung',
             titel: 'Sommernachtstraum',
+            untertitel: 'Darf im Vorab-Modus nicht erscheinen',
             vorab_titel: 'VORSCHAU: Sommernachtstraum',
+            vorab_untertitel:
+              currentMode === 'vorab_reservierung'
+                ? 'Premiere im Frühling 2027'
+                : null,
             kurzbeschreibung: 'Bald im Kino!',
             vorab_text: 'Tickets bald verfügbar.',
             vorab_bild: null,
@@ -37,6 +45,8 @@ const server = http.createServer((req, res) => {
           data: {
             anzeige_modus: 'ticket_promotion',
             titel: 'Hamlet',
+            untertitel: 'Jetzt Karten für Hamlet sichern',
+            vorab_untertitel: 'Darf bei voller Promotion nicht erscheinen',
             kurzbeschreibung: 'Sein oder nicht sein.',
             ticketlotse_link: 'https://ticketlotse.test',
             tickets_online_reservieren_status: 'aktiv',

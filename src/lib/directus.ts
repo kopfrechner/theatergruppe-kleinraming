@@ -50,7 +50,9 @@ export interface TicketPromotion {
   id: string;
   anzeige_modus: 'inaktiv' | 'vorab_reservierung' | 'ticket_promotion';
   titel: string;
+  untertitel?: string;
   vorab_titel?: string;
+  vorab_untertitel?: string;
   kurzbeschreibung: string;
   vorab_text?: string;
   vorab_bild?: any;

@@ -6,20 +6,29 @@ interface Props {
   isTicketsActive: boolean;
   isPreBooking?: boolean;
   playTitle?: string | null;
+  /** Untertitel aus Directus (untertitel bzw. vorab_untertitel je nach Modus) */
+  playSubtitle?: string | null;
   lastPlay?: {
     id: string | number;
     slug?: string;
   } | null;
 }
 
-const { isTicketsActive, isPreBooking = false, playTitle, lastPlay } =
-  Astro.props;
+const {
+  isTicketsActive,
+  isPreBooking = false,
+  playTitle,
+  playSubtitle,
+  lastPlay,
+} = Astro.props;
 
 // In der Vorab-Phase sollen Besucher:innen sich informieren und nicht zum
-// Anrufen/Reservieren animiert werden.
-const promotionSubtitle = isPreBooking
+// Anrufen/Reservieren animiert werden. Der Untertitel kommt aus Directus;
+// ist er leer, greift je nach Modus ein Standardtext.
+const defaultSubtitle = isPreBooking
   ? 'Bald geht’s los – hier findest du alle Infos'
   : 'Sichere dir jetzt deine Tickets';
+const promotionSubtitle = playSubtitle?.trim() || defaultSubtitle;
 const primaryButtonText = isPreBooking
   ? 'Infos zum Stück'
   : 'Tickets reservieren';
